@@ -40,11 +40,6 @@ class Category:
 
     @property
     def products(self):
-        """Возвращает строку со списком товаров категории."""
-        return "".join(f"{product}\n" for product in self.__products)
-
-    @property
-    def products_list(self):
         """Возвращает копию списка товаров категории."""
         return self.__products[:]
 
@@ -54,7 +49,7 @@ class CategoryIterator:
 
     def __init__(self, category):
         """Принимает объект категории и готовится к перебору её товаров."""
-        self._products = category.products_list
+        self._products = category.products
         self._index = 0
 
     def __iter__(self):
