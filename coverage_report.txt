@@ -1,9 +1,9 @@
 ﻿Name                  Stmts   Miss  Cover   Missing
 ---------------------------------------------------
 src\__init__.py           0      0   100%
-src\base_product.py      25      0   100%
-src\category.py          35      0   100%
+src\base_product.py      27      0   100%
+src\category.py          40      0   100%
 src\mixins.py             6      0   100%
 src\product.py           16      0   100%
 ---------------------------------------------------
-TOTAL                    82      0   100%
+TOTAL                    89      0   100%

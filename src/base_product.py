@@ -13,6 +13,8 @@ class BaseProduct(ABC):
     @abstractmethod
     def __init__(self, name, description, price, quantity):
         """Инициализирует общие для всех товаров атрибуты."""
+        if quantity <= 0:
+            raise ValueError("Товар с нулевым количеством не может быть добавлен")
         self.name = name
         self.description = description
         self.quantity = quantity
