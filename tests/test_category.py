@@ -9,9 +9,15 @@ def test_category_init(category, product):
     assert category.description == "Техника и гаджеты"
 
 
-def test_products_getter_returns_string(category, product):
-    expected = "Смартфон, 50000.0 руб. Остаток: 10 шт.\n"
-    assert category.products == expected
+def test_products_getter_returns_list(category, product):
+    assert category.products == [product]
+    assert len(category.products) == 1
+
+
+def test_products_getter_returns_copy(category, product):
+    items = category.products
+    items.append("мусор")
+    assert len(category.products) == 1
 
 
 def test_category_counters(category, product):
@@ -32,4 +38,4 @@ def test_add_product_increases_count(category):
     category.add_product(new_item)
 
     assert Category.product_count == 1
-    assert "Планшет, 30000.0 руб. Остаток: 3 шт.\n" in category.products
+    assert new_item in category.products

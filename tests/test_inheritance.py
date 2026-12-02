@@ -68,7 +68,7 @@ def test_add_product_accepts_inherited(category, smartphone):
     Category.product_count = 0
     category.add_product(smartphone)
     assert Category.product_count == 1
-    assert "Samsung, 180000.0 руб. Остаток: 5 шт.\n" in category.products
+    assert smartphone in category.products
 
 
 def test_add_product_rejects_non_product(category):
